@@ -1,0 +1,22 @@
+services:
+  muse:
+    image: ghcr.io/museofficial/muse:latest
+    container_name: muse_bot
+    restart: always
+    #env_file: .env
+    environment:
+      - DISCORD_TOKEN=your_discord_bot_token_here
+      - SPOTIFY_CLIENT_ID=your_spotify_client_id_optional
+      - SPOTIFY_CLIENT_SECRET=your_spotify_client_secret_optional
+      - YOUTUBE_API_KEY=your_youtube_api_key_optional
+    volumes:
+      - ./data:/app/data # Persists bot data
+      
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+    volumes:
+      - ./open-webui:/app/backend/data
+    ports:
+      - "8080:8080"
+    restart: always
